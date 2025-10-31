@@ -1,0 +1,26 @@
+{
+  "minMuleVersion": "4.3.0",
+  "requiredProduct": "MULE",
+  "extensionModelLoaderDescriptor": {
+    "id": "crafted",
+    "attributes": {
+      "type": "com.mulesoft.provider.aws.secrets.manager.configuration.properties.api.AWSSecretsManagerPropertiesExtensionLoadingDelegate"
+    }
+  },
+  "name": "mule-aws-secrets-manager",
+  "classLoaderModelLoaderDescriptor": {
+    "id": "mule",
+    "attributes": {
+      "exportedPackages": [
+        "com.mulesoft.provider.aws.secrets.manager.configuration.properties.api"
+      ],
+      "exportedResources": [
+        "META-INF/services/org.mule.runtime.config.api.dsl.model.properties.ConfigurationPropertiesProviderFactory"
+      ]
+    }
+  },
+  "bundleDescriptorLoader": {
+    "id": "mule",
+    "attributes": {}
+  }
+}

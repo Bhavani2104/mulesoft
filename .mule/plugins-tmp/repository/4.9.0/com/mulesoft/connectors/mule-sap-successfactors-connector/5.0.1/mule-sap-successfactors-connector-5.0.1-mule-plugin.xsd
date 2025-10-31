@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:mule="http://www.mulesoft.org/schema/mule/core" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.mulesoft.org/schema/mule/successfactors" attributeFormDefault="unqualified" elementFormDefault="qualified">
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/core" schemaLocation="http://www.mulesoft.org/schema/mule/core/current/mule.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/tls" schemaLocation="http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/tls" schemaLocation="http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd"></xs:import>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.proxy.HttpProxyConfig">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType"></xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="successfactors:com.mulesoft.connector.sap.successfactors.api.proxy.HttpProxyConfig" substitutionGroup="mule:abstract-shared-extension" abstract="true" name="global-abstract-http-proxy-config"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.proxy.HttpProxyConfig" abstract="true" name="abstract-http-proxy-config"></xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.proxy.DefaultHttpProxyConfig">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.proxy.HttpProxyConfig">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="host"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionInt" use="required" name="port"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="optional" name="username"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="optional" name="password"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="optional" name="nonProxyHosts"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:global-abstract-http-proxy-config" abstract="true" name="abstract-default"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-default" name="default">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.proxy.DefaultHttpProxyConfig">
+          <xs:attribute type="xs:string" use="optional" name="name"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.proxy.SuccessFactorsNtlmProxyConfig">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.proxy.HttpProxyConfig">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="ntlmDomain"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="host"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionInt" use="required" name="port"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="optional" name="username"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="optional" name="password"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="optional" name="nonProxyHosts"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:global-abstract-http-proxy-config" abstract="true" name="abstract-ntlm"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-ntlm" name="ntlm">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.proxy.SuccessFactorsNtlmProxyConfig">
+          <xs:attribute type="xs:string" use="optional" name="name"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType"></xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator" substitutionGroup="mule:abstract-shared-extension" abstract="true" name="global-abstract-operator"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator" abstract="true" name="abstract-operator"></xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Addition">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionDouble" use="required" name="valueToAdd"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Addition" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-addition"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-addition" name="addition">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Addition"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Division">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionDouble" use="required" name="divider"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Division" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-division"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-division" name="division">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Division"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Modulo">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionDouble" use="required" name="divider"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Modulo" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-modulo"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-modulo" name="modulo">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Modulo"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Multiplication">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionDouble" use="required" name="multiplier"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Multiplication" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-multiplication"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-multiplication" name="multiplication">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Multiplication"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Subtraction">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionDouble" use="required" name="valueToSubstract"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Subtraction" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-subtraction"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-subtraction" name="subtraction">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Subtraction"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.customized.In">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="values">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="value">
+                  <xs:complexType>
+                    <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionList" use="optional" name="values"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.customized.In" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-in"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-in" name="in">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.customized.In"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.customized.Like">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="value"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.customized.Like" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-like"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-like" name="like">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.customized.Like"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.customized.QueryValue">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="value"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.customized.QueryValue" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-query-value"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-query-value" name="query-value">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.customized.QueryValue"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.And">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="operators">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:choice minOccurs="0" maxOccurs="unbounded">
+                  <xs:element minOccurs="1" maxOccurs="1" ref="successfactors:abstract-operator"></xs:element>
+                  <xs:element minOccurs="1" maxOccurs="1" ref="successfactors:global-abstract-operator"></xs:element>
+                </xs:choice>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionList" use="optional" name="operators"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.And" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-and"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-and" name="and">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.And"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.EqualTo">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="comparedValue"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.EqualTo" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-equal-to"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-equal-to" name="equal-to">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.EqualTo"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.GreaterThan">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="comparedValue"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.GreaterThan" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-greater-than"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-greater-than" name="greater-than">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.GreaterThan"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.LesserThan">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="comparedValue"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.LesserThan" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-lesser-than"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-lesser-than" name="lesser-than">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.LesserThan"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.Not" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-not"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-not" name="not">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.Not"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.Or">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="operators">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:choice minOccurs="0" maxOccurs="unbounded">
+                  <xs:element minOccurs="1" maxOccurs="1" ref="successfactors:abstract-operator"></xs:element>
+                  <xs:element minOccurs="1" maxOccurs="1" ref="successfactors:global-abstract-operator"></xs:element>
+                </xs:choice>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionList" use="optional" name="operators"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.Or" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-or"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-or" name="or">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.logical.Or"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.precedence.Grouping" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-grouping"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-grouping" name="grouping">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.precedence.Grouping"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.EndsWith">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="endsWithValue"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.EndsWith" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-ends-with"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-ends-with" name="ends-with">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.EndsWith"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.StartsWith">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="startsWithValue"></xs:attribute>
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.StartsWith" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-starts-with"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-starts-with" name="starts-with">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.StartsWith"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.ToLowercase">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.ToLowercase" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-to-lowercase"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-to-lowercase" name="to-lowercase">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.ToLowercase"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.ToUppercase">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.ToUppercase" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-to-uppercase"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-to-uppercase" name="to-uppercase">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.ToUppercase"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.Trim">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:attribute xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="mule:expressionString" use="required" name="fieldName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.Trim" substitutionGroup="successfactors:abstract-operator" abstract="true" name="abstract-trim"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-trim" name="trim">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.string.Trim"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.precedence.Grouping">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="operator">
+            <xs:complexType>
+              <xs:choice minOccurs="1" maxOccurs="1">
+                <xs:element minOccurs="1" maxOccurs="1" ref="successfactors:abstract-operator"></xs:element>
+                <xs:element minOccurs="1" maxOccurs="1" ref="successfactors:global-abstract-operator"></xs:element>
+              </xs:choice>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="operator"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.Not">
+    <xs:complexContent>
+      <xs:extension xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="negative">
+            <xs:complexType>
+              <xs:choice minOccurs="1" maxOccurs="1">
+                <xs:element minOccurs="1" maxOccurs="1" ref="successfactors:abstract-operator"></xs:element>
+                <xs:element minOccurs="1" maxOccurs="1" ref="successfactors:global-abstract-operator"></xs:element>
+              </xs:choice>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="negative"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstract-shared-extension" name="config">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractExtensionType">
+          <xs:annotation>
+            <xs:documentation>Default configuration</xs:documentation>
+          </xs:annotation>
+          <xs:sequence minOccurs="1" maxOccurs="1">
+            <xs:element minOccurs="1" maxOccurs="1" ref="mule:abstractConnectionProvider"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:expiration-policy"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="mule:expressionString" use="optional" default="UTC" name="timeZone"></xs:attribute>
+          <xs:attribute type="xs:string" use="required" name="name">
+            <xs:annotation>
+              <xs:documentation>The identifier of this element used to reference it in other components</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="basic-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="proxy-config">
+              <xs:complexType>
+                <xs:choice minOccurs="1" maxOccurs="1">
+                  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="1" maxOccurs="1" ref="successfactors:abstract-http-proxy-config"></xs:element>
+                  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="1" maxOccurs="1" ref="successfactors:global-abstract-http-proxy-config"></xs:element>
+                </xs:choice>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-headers">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="0" maxOccurs="unbounded" ref="successfactors:abstract-default-header"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-query-params">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="0" maxOccurs="unbounded" ref="successfactors:abstract-default-query-param"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="xs:string" use="optional" name="proxyConfig"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="endpointUrl"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="true" name="usePersistentConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="maxConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="30" name="connectionIdleTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/successfactors" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionIdleTimeoutTimeUnit"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="false" name="streamResponse"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="responseBufferSize"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="30" name="connectionTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/successfactors" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionTimeoutUnit"></xs:attribute>
+          <xs:attribute type="mule:expressionList" use="optional" name="defaultHeaders"></xs:attribute>
+          <xs:attribute type="mule:expressionList" use="optional" name="defaultQueryParams"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="companyId"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="userName"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="password"></xs:attribute>
+          <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="enableSessionReuse"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.http.RequestHeader">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="xs:string" use="required" name="key"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="value"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.http.RequestHeader" abstract="true" name="abstract-default-header"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-default-header" name="default-header">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.http.RequestHeader"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.http.QueryParam">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="xs:string" use="required" name="key"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="value"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.http.QueryParam" abstract="true" name="abstract-default-query-param"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-default-query-param" name="default-query-param">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.http.QueryParam"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="oauth-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="proxy-config">
+              <xs:complexType>
+                <xs:choice minOccurs="1" maxOccurs="1">
+                  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="1" maxOccurs="1" ref="successfactors:abstract-http-proxy-config"></xs:element>
+                  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="1" maxOccurs="1" ref="successfactors:global-abstract-http-proxy-config"></xs:element>
+                </xs:choice>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="object-store">
+              <xs:complexType>
+                <xs:choice minOccurs="0" maxOccurs="unbounded">
+                  <xs:element minOccurs="1" maxOccurs="1" ref="mule:abstract-private-object-store"></xs:element>
+                </xs:choice>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-headers">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="0" maxOccurs="unbounded" ref="successfactors:abstract-default-header"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-query-params">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="0" maxOccurs="unbounded" ref="successfactors:abstract-default-query-param"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="xs:string" use="optional" name="proxyConfig"></xs:attribute>
+          <xs:attribute type="xs:string" use="optional" name="objectStore"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="endpointUrl"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="true" name="usePersistentConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="maxConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="30" name="connectionIdleTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/successfactors" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionIdleTimeoutTimeUnit"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="false" name="streamResponse"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="responseBufferSize"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="30" name="connectionTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/successfactors" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionTimeoutUnit"></xs:attribute>
+          <xs:attribute type="mule:expressionList" use="optional" name="defaultHeaders"></xs:attribute>
+          <xs:attribute type="mule:expressionList" use="optional" name="defaultQueryParams"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="clientId"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="userId"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="companyId"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" default="https://api4.successfactors.com/oauth/token" name="tokenUrl"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="keyStore"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="storePassword"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" default="jks" name="type"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" name="certificateAlias"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" name="scope"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/successfactors" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateEntityType" substitutionGroup="mule:abstract-operator" name="create-entity"></xs:element>
+  <xs:complexType name="CreateEntityType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="properties"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="entitySetName"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/successfactors" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="DeleteEntityType" substitutionGroup="mule:abstract-operator" name="delete-entity"></xs:element>
+  <xs:complexType name="DeleteEntityType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="key-properties"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="entitySetName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/successfactors" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetEntityByIdType" substitutionGroup="mule:abstract-operator" name="get-entity-by-id"></xs:element>
+  <xs:complexType name="GetEntityByIdType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="key-properties"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="expand"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="entitySetName"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/successfactors" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="QueryType" substitutionGroup="mule:abstract-operator" name="query"></xs:element>
+  <xs:complexType name="QueryType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-object-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="filter">
+            <xs:complexType>
+              <xs:choice minOccurs="1" maxOccurs="1">
+                <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="1" maxOccurs="1" ref="successfactors:abstract-operator"></xs:element>
+                <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="1" maxOccurs="1" ref="successfactors:global-abstract-operator"></xs:element>
+              </xs:choice>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="order-by-values">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" minOccurs="0" maxOccurs="unbounded" ref="successfactors:abstract-order-by-value"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="entitySetName"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/successfactors" type="com.mulesoft.connector.sap.successfactors.api.query.PaginationTypeEnumType" use="optional" default="CLIENT" name="paginationType"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="orderByValues"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="expand"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="100" name="pageSize"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="top"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="skip"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.mulesoft.connector.sap.successfactors.api.query.OrderByValue">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionString" use="required" name="field"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/successfactors" type="com.mulesoft.connector.sap.successfactors.api.query.OrderDirectionEnumType" use="optional" default="ASCENDING" name="direction"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" type="successfactors:com.mulesoft.connector.sap.successfactors.api.query.OrderByValue" abstract="true" name="abstract-order-by-value"></xs:element>
+  <xs:element xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" substitutionGroup="successfactors:abstract-order-by-value" name="order-by-value">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="successfactors:com.mulesoft.connector.sap.successfactors.api.query.OrderByValue"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/successfactors" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UpdateType" substitutionGroup="mule:abstract-operator" name="update"></xs:element>
+  <xs:complexType name="UpdateType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="properties"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="entitySetName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/successfactors" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UpsertEntityType" substitutionGroup="mule:abstract-operator" name="upsert-entity"></xs:element>
+  <xs:complexType name="UpsertEntityType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="properties"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="entitySetName"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="java.util.concurrent.TimeUnitEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NANOSECONDS"></xs:enumeration>
+          <xs:enumeration value="MICROSECONDS"></xs:enumeration>
+          <xs:enumeration value="MILLISECONDS"></xs:enumeration>
+          <xs:enumeration value="SECONDS"></xs:enumeration>
+          <xs:enumeration value="MINUTES"></xs:enumeration>
+          <xs:enumeration value="HOURS"></xs:enumeration>
+          <xs:enumeration value="DAYS"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="com.mulesoft.connector.sap.successfactors.api.query.PaginationTypeEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="CLIENT"></xs:enumeration>
+          <xs:enumeration value="CURSOR"></xs:enumeration>
+          <xs:enumeration value="SNAPSHOT"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="com.mulesoft.connector.sap.successfactors.api.query.OrderDirectionEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ASCENDING"></xs:enumeration>
+          <xs:enumeration value="DESCENDING"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+</xs:schema>

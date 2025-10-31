@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension-documentation>
+    <configs>
+        <config name="config">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="timeZone">
+                    <description><![CDATA[The timezone with which the Date objects returned from SuccessFactors will be converted.]]></description>
+                </parameter>
+                <parameter name="name">
+                    <description><![CDATA[The identifier of this element used to reference it in other components]]></description>
+                </parameter>
+                <parameter name="expirationPolicy">
+                    <description><![CDATA[Configures the minimum amount of time that a dynamic configuration instance can remain idle before the runtime considers it eligible for expiration. This does not mean that the platform will expire the instance at the exact moment that it becomes eligible. The runtime will actually purge the instances when it sees it fit.]]></description>
+                </parameter>
+            </parameters>
+        </config>
+    </configs>
+    <connections>
+        <connection name="basic">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="proxyConfig">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="endpointUrl">
+                    <description><![CDATA[Data Center's EndPoint URL]]></description>
+                </parameter>
+                <parameter name="tlsContext">
+                    <description><![CDATA[Protocol to use for communication. Valid values are HTTP and HTTPS. Default value is HTTP. When using HTTPS the HTTP communication is going to be secured using TLS / SSL. If HTTPS was configured as protocol then the user needs to configure at least the keystore in the tls:context child element of this listener-config.]]></description>
+                </parameter>
+                <parameter name="usePersistentConnections">
+                    <description><![CDATA[If false, each connection will be closed after the first request is completed.]]></description>
+                </parameter>
+                <parameter name="maxConnections">
+                    <description><![CDATA[The maximum number of outbound connections that will be kept open at the same time. By default the number of connections is unlimited.]]></description>
+                </parameter>
+                <parameter name="connectionIdleTimeout">
+                    <description><![CDATA[The number of milliseconds that a connection can remain idle before it is closed. The value of this attribute is only used when persistent connections are enabled.]]></description>
+                </parameter>
+                <parameter name="connectionIdleTimeoutTimeUnit">
+                    <description><![CDATA[Connection idle timeout unit for the request]]></description>
+                </parameter>
+                <parameter name="streamResponse">
+                    <description><![CDATA[Whether or not received responses should be streamed, meaning processing will continue as soon as all headers are parsed and the body streamed as it arrives. When enabled, the response MUST be eventually read since depending on the configured buffer size it may not fit into memory and processing will stop until space is available.]]></description>
+                </parameter>
+                <parameter name="responseBufferSize">
+                    <description><![CDATA[The space in bytes for the buffer where the HTTP response will be stored.]]></description>
+                </parameter>
+                <parameter name="connectionTimeout">
+                    <description><![CDATA[Connection timeout for the request]]></description>
+                </parameter>
+                <parameter name="connectionTimeoutUnit">
+                    <description><![CDATA[Connection timeout unit for the request]]></description>
+                </parameter>
+                <parameter name="defaultHeaders">
+                    <description><![CDATA[Default HTTP headers the message should include.]]></description>
+                </parameter>
+                <parameter name="defaultQueryParams">
+                    <description><![CDATA[Default Query parameters the request should include.]]></description>
+                </parameter>
+                <parameter name="companyId">
+                    <description><![CDATA[The Company ID]]></description>
+                </parameter>
+                <parameter name="userName">
+                    <description><![CDATA[The user name]]></description>
+                </parameter>
+                <parameter name="password">
+                    <description><![CDATA[The password]]></description>
+                </parameter>
+                <parameter name="enableSessionReuse">
+                    <description><![CDATA[Boolean to enable Session Reuse feature. By default, it is false.]]></description>
+                </parameter>
+                <parameter name="reconnection">
+                    <description><![CDATA[When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy]]></description>
+                </parameter>
+            </parameters>
+        </connection>
+        <connection name="oauth">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="proxyConfig">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="objectStore">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="endpointUrl">
+                    <description><![CDATA[Data Center's EndPoint URL]]></description>
+                </parameter>
+                <parameter name="tlsContext">
+                    <description><![CDATA[Protocol to use for communication. Valid values are HTTP and HTTPS. Default value is HTTP. When using HTTPS the HTTP communication is going to be secured using TLS / SSL. If HTTPS was configured as protocol then the user needs to configure at least the keystore in the tls:context child element of this listener-config.]]></description>
+                </parameter>
+                <parameter name="usePersistentConnections">
+                    <description><![CDATA[If false, each connection will be closed after the first request is completed.]]></description>
+                </parameter>
+                <parameter name="maxConnections">
+                    <description><![CDATA[The maximum number of outbound connections that will be kept open at the same time. By default the number of connections is unlimited.]]></description>
+                </parameter>
+                <parameter name="connectionIdleTimeout">
+                    <description><![CDATA[The number of milliseconds that a connection can remain idle before it is closed. The value of this attribute is only used when persistent connections are enabled.]]></description>
+                </parameter>
+                <parameter name="connectionIdleTimeoutTimeUnit">
+                    <description><![CDATA[Connection idle timeout unit for the request]]></description>
+                </parameter>
+                <parameter name="streamResponse">
+                    <description><![CDATA[Whether or not received responses should be streamed, meaning processing will continue as soon as all headers are parsed and the body streamed as it arrives. When enabled, the response MUST be eventually read since depending on the configured buffer size it may not fit into memory and processing will stop until space is available.]]></description>
+                </parameter>
+                <parameter name="responseBufferSize">
+                    <description><![CDATA[The space in bytes for the buffer where the HTTP response will be stored.]]></description>
+                </parameter>
+                <parameter name="connectionTimeout">
+                    <description><![CDATA[Connection timeout for the request]]></description>
+                </parameter>
+                <parameter name="connectionTimeoutUnit">
+                    <description><![CDATA[Connection timeout unit for the request]]></description>
+                </parameter>
+                <parameter name="defaultHeaders">
+                    <description><![CDATA[Default HTTP headers the message should include.]]></description>
+                </parameter>
+                <parameter name="defaultQueryParams">
+                    <description><![CDATA[Default Query parameters the request should include.]]></description>
+                </parameter>
+                <parameter name="clientId">
+                    <description><![CDATA[The client id used for OAuth.]]></description>
+                </parameter>
+                <parameter name="userId">
+                    <description><![CDATA[The user id used for OAuth.]]></description>
+                </parameter>
+                <parameter name="privateKey">
+                    <description><![CDATA[The private key obtained from the X.509 certificate generated by SuccessFactors.]]></description>
+                </parameter>
+                <parameter name="companyId">
+                    <description><![CDATA[The company id used in SuccessFactors.]]></description>
+                </parameter>
+                <parameter name="tokenUrl">
+                    <description><![CDATA[The token url that will be passed to the identity provider to generate the OAuth Bearer token.]]></description>
+                </parameter>
+                <parameter name="authorizationUrl">
+                    <description><![CDATA[The identity provider url that will be used in order to retrieve the SAML assertion.]]></description>
+                </parameter>
+                <parameter name="scope">
+                    <description><![CDATA[The scopes.]]></description>
+                </parameter>
+                <parameter name="reconnection">
+                    <description><![CDATA[When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy]]></description>
+                </parameter>
+            </parameters>
+        </connection>
+    </connections>
+    <extension name="SAP SuccessFactors">
+        <description><![CDATA[]]></description>
+        <parameters/>
+    </extension>
+    <operations>
+        <operation name="createEntity">
+            <description><![CDATA[Creates an entity on SuccessFactors. The type of the entity is defined by the entitySetName property. This method will return the full created object once it finishes.]]></description>
+            <parameters>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="entitySetName">
+                    <description><![CDATA[The type of entity being created. This value is dinamically loaded from SuccessFactors OData description file.]]></description>
+                </parameter>
+                <parameter name="properties">
+                    <description><![CDATA[The properties that will be present on the entity.]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="deleteEntity">
+            <description><![CDATA[Deletes an entity from SuccessFactors based on it's key. The key can be a single property or many.]]></description>
+            <parameters>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="entitySetName">
+                    <description><![CDATA[The type of entity being created. This value is dinamically loaded from SuccessFactors OData description file.]]></description>
+                </parameter>
+                <parameter name="keyProperties">
+                    <description><![CDATA[The properties that unequivocally identify the entity.]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="getEntityById">
+            <description><![CDATA[Gets an entity based on it's key. The key can be a single property or many.]]></description>
+            <parameters>
+                <parameter name="select">
+                    <description><![CDATA[The value of a select($select) System Query Option is a comma-separated list of selection clauses. Each selection clause may be a Property name, Navigation Property name]]></description>
+                </parameter>
+                <parameter name="expand">
+                    <description><![CDATA[The syntax of a expand($expand) query option is a comma-separated list of Navigation Properties.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="entitySetName">
+                    <description><![CDATA[The type of entity being created. This value is dinamically loaded from SuccessFactors OData description file.]]></description>
+                </parameter>
+                <parameter name="keyProperties">
+                    <description><![CDATA[The properties that unequivocally identify the entity.]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="query">
+            <description><![CDATA[Executes a query on SuccessFactors to retrieve a list of entities based on the entity set they belong to. This connector provides the capability to filter and modifying the results by applying a set of operators on the filter. The filters that can be applied are: - Arithmetic - Addition - Division - Modulo - Multiplication - Subtraction - Customized - In - Like - QueryValue - Logical - And - EqualTo - GreaterThan - LesserThan - Not - Or - Precedence - Grouping - String - EndsWith - StartsWith - ToLowercase - ToUppercase - Trim Additionally, the OrderByValue parameter can be set by fields in the order they are added and with the OrderDirection#ASCENDING or OrderDirection#DESCENDING type. This operation returns a QueryPagination that paginates the result based on the configuration set on the operation's Page Size. If no results are found, no error will be thrown.]]></description>
+            <parameters>
+                <parameter name="entitySetName">
+                    <description><![CDATA[The type of entity being created. This value is dynamically loaded from SuccessFactors OData description file.]]></description>
+                </parameter>
+                <parameter name="filter">
+                    <description><![CDATA[The filters to apply to the query.]]></description>
+                </parameter>
+                <parameter name="orderByValues">
+                    <description><![CDATA[The different fields by which the query will be ordered and their direction.]]></description>
+                </parameter>
+                <parameter name="select">
+                    <description><![CDATA[The value of specifies that a response from an OData service should return a subset of the Properties.]]></description>
+                </parameter>
+                <parameter name="expand">
+                    <description><![CDATA[Indicates a comma-separated list of Navigation Properties.]]></description>
+                </parameter>
+                <parameter name="pageSize">
+                    <description><![CDATA[The chunk size of each query page. Default is 100.]]></description>
+                </parameter>
+                <parameter name="top">
+                    <description><![CDATA[The maximum amount of records to retrieve.]]></description>
+                </parameter>
+                <parameter name="skip">
+                    <description><![CDATA[The amount of records to skip before starting to retrieve records.]]></description>
+                </parameter>
+                <parameter name="paginationType">
+                    <description><![CDATA[Types of PaginationType that can be used by Query Operation]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="streamingStrategy">
+                    <description><![CDATA[Configure if repeatable streams should be used and their behaviour]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="update">
+            <description><![CDATA[Updates an entity on SuccessFactors. The type of the entity is defined by the entitySetName property. This method doesn't affect the payload and the changes done to the entity are done by replacing the existing values.]]></description>
+            <parameters>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="entitySetName">
+                    <description><![CDATA[The type of entity being created. This value is dinamically loaded from SuccessFactors OData description file.]]></description>
+                </parameter>
+                <parameter name="properties">
+                    <description><![CDATA[The properties that will be present on the entity.]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="upsertEntity">
+            <description><![CDATA[Creates or updates an entity on SuccessFactors. The type of the entity is defined by the entitySetName property. This method will return the full sap success factors upsert response once it finishes.]]></description>
+            <parameters>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="entitySetName">
+                    <description><![CDATA[The type of entity being created. This value is dinamically loaded from SuccessFactors OData description file.]]></description>
+                </parameter>
+                <parameter name="properties">
+                    <description><![CDATA[The properties that will be present on the entity.]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+    </operations>
+    <sources/>
+    <types>
+        <type name="com.mulesoft.connector.sap.successfactors.api.http.QueryParam">
+            <description><![CDATA[Represents an HTTP Query Parameter.]]></description>
+            <parameters>
+                <parameter name="key">
+                    <description><![CDATA[The key]]></description>
+                </parameter>
+                <parameter name="value">
+                    <description><![CDATA[The value]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.http.RequestHeader">
+            <description><![CDATA[Represents an HTTP Header]]></description>
+            <parameters>
+                <parameter name="key">
+                    <description><![CDATA[The key]]></description>
+                </parameter>
+                <parameter name="value">
+                    <description><![CDATA[The value]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.proxy.DefaultHttpProxyConfig">
+            <description><![CDATA[Basic HTTP Proxy configuration based on host and port, and optionally a username and password for proxy authentication.
+
+ @since 1.0]]></description>
+            <parameters>
+                <parameter name="host">
+                    <description><![CDATA[Host where the proxy requests will be sent.]]></description>
+                </parameter>
+                <parameter name="port">
+                    <description><![CDATA[Port where the proxy requests will be sent.]]></description>
+                </parameter>
+                <parameter name="username">
+                    <description><![CDATA[The username to authenticate against the proxy.]]></description>
+                </parameter>
+                <parameter name="password">
+                    <description><![CDATA[The password to authenticate against the proxy.]]></description>
+                </parameter>
+                <parameter name="nonProxyHosts">
+                    <description><![CDATA[A list of comma separated hosts against which the proxy should not be used]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.proxy.HttpProxyConfig">
+            <description><![CDATA[Marker interface for exposing the proxy configuration as an imported type.]]></description>
+            <parameters/>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.proxy.SuccessFactorsNtlmProxyConfig">
+            <description><![CDATA[A Proxy configuration for NTLM authentication proxies.
+
+ @since 1.0]]></description>
+            <parameters>
+                <parameter name="host">
+                    <description><![CDATA[Host where the proxy requests will be sent.]]></description>
+                </parameter>
+                <parameter name="port">
+                    <description><![CDATA[Port where the proxy requests will be sent.]]></description>
+                </parameter>
+                <parameter name="username">
+                    <description><![CDATA[The username to authenticate against the proxy.]]></description>
+                </parameter>
+                <parameter name="password">
+                    <description><![CDATA[The password to authenticate against the proxy.]]></description>
+                </parameter>
+                <parameter name="nonProxyHosts">
+                    <description><![CDATA[A list of comma separated hosts against which the proxy should not be used]]></description>
+                </parameter>
+                <parameter name="ntlmDomain">
+                    <description><![CDATA[The domain to authenticate against the proxy.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.OrderByValue">
+            <description><![CDATA[Definition of the order by which the queries will be sorted.]]></description>
+            <parameters>
+                <parameter name="field">
+                    <description><![CDATA[The field by which to order.]]></description>
+                </parameter>
+                <parameter name="direction">
+                    <description><![CDATA[The direction by which to order. Default is ASCENDING]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.Operator">
+            <description><![CDATA[Operator interface. Any class implementing this class will be considered an operator and will be able to fit into the query filters.]]></description>
+            <parameters/>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Addition">
+            <description><![CDATA[Field operator that adds a determined value to the value of the field.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="valueToAdd">
+                    <description><![CDATA[The value to add. Accepts a double.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Division">
+            <description><![CDATA[Field operator that divides the value of the field by a determined divider.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="divider">
+                    <description><![CDATA[The value by which the field value will be divided. This value should never be 0.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Modulo">
+            <description><![CDATA[Field operator that does a modulo operation on the value of the field based on a determined divider.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="divider">
+                    <description><![CDATA[The value by which the field value will be divided. This value should never be 0.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Multiplication">
+            <description><![CDATA[Field operator that multiplies the value of the field by a determined value.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="multiplier">
+                    <description><![CDATA[The value by which to multiply the value of the field.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic.Subtraction">
+            <description><![CDATA[Field operator that subtracts a determined value to the value of the field.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="valueToSubstract">
+                    <description><![CDATA[The value to subtract. Accepts a double.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.customized.In">
+            <description><![CDATA[Field operator that evaluates if the value of the field is within a list of values.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="values">
+                    <description><![CDATA[The list of values against which the field value will be checked.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.customized.Like">
+            <description><![CDATA[Field operator that evaluates if the field value matches a determined like value.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="value">
+                    <description><![CDATA[The expression to evaluate against the field value.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.customized.QueryValue">
+            <description><![CDATA[Operator that allows the user to define it's own query.]]></description>
+            <parameters>
+                <parameter name="value">
+                    <description><![CDATA[The OData query to set.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.And">
+            <description><![CDATA[Operator that performs a logical And operation over a list of other operators.]]></description>
+            <parameters>
+                <parameter name="operators">
+                    <description><![CDATA[The list of operators over which to perform the logical AND.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.EqualTo">
+            <description><![CDATA[Operator that matches the Field value to another determined value.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="comparedValue">
+                    <description><![CDATA[The value against which the field is matched.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.GreaterThan">
+            <description><![CDATA[Field Operator that evaluates if the Field value is greater than another determined value.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="comparedValue">
+                    <description><![CDATA[The value against which the field is compared.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.LesserThan">
+            <description><![CDATA[Field Operator that evaluates if the Field value is lesser than another determined value.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="comparedValue">
+                    <description><![CDATA[The value against which the field is compared.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.Not">
+            <description><![CDATA[Operator that negates the result another operator. That is, if it returned true, then it will return false and viceversa.]]></description>
+            <parameters>
+                <parameter name="negative">
+                    <description><![CDATA[The operator to invert]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.logical.Or">
+            <description><![CDATA[Operator that performs a logical Or operation over a list of other operators.]]></description>
+            <parameters>
+                <parameter name="operators">
+                    <description><![CDATA[The list of operators over which to perform the logical OR.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.precedence.Grouping">
+            <description><![CDATA[Operator that groups another operator within parenthesis '(', ')']]></description>
+            <parameters>
+                <parameter name="operator">
+                    <description><![CDATA[The operator to group.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.EndsWith">
+            <description><![CDATA[Field operator that evaluates if the field value ends with a determined string value.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="endsWithValue">
+                    <description><![CDATA[The string value with which the field value should end.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.StartsWith">
+            <description><![CDATA[Field operator that evaluates if the field value starts with a determined string value.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+                <parameter name="startsWithValue">
+                    <description><![CDATA[The string value with which the field value should start.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.ToLowercase">
+            <description><![CDATA[Field operator that converts the field value to lowercase.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.ToUppercase">
+            <description><![CDATA[Field operator that converts the field value to uppercase.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.query.operator.string.Trim">
+            <description><![CDATA[Field operator that removes the spaces before and after the field value.]]></description>
+            <parameters>
+                <parameter name="fieldName">
+                    <description><![CDATA[The name of the field on which to operate.]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.mulesoft.connector.sap.successfactors.api.response.ResponseAttributes">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="headers">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="statusCode">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+    </types>
+</extension-documentation>

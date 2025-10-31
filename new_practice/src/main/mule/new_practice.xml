@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:vm="http://www.mulesoft.org/schema/mule/vm" xmlns:validation="http://www.mulesoft.org/schema/mule/validation"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd
+http://www.mulesoft.org/schema/mule/vm http://www.mulesoft.org/schema/mule/vm/current/mule-vm.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="b063cacd-dfcb-472c-80e8-bfdfe9e9fa98" >
+		<http:listener-connection host="localhost" port="8081" />
+	</http:listener-config>
+	<flow name="new_practiceFlow" doc:id="387f79da-2a05-4ce1-b462-e4e11d336d62" >
+		<http:listener doc:name="Listener" doc:id="487df7a7-9b4e-4908-814b-9131d2301d6a" config-ref="HTTP_Listener_config" path="/testing" allowedMethods="POST,GET"/>
+		<set-payload value='#[payload]' doc:name="Set Payload" doc:id="9f225f14-473a-4be7-a456-ebfd9a5d11ff" />
+		<flow-ref doc:name="Flow Reference" doc:id="41d4c63c-7529-4db8-b820-c5e82b5d9a2a" name="flow"/>
+	</flow>
+	<flow name="flow" doc:id="0e8b3239-0d78-420e-9825-a97ee745e6c9" >
+		<http:listener doc:name="Listener" doc:id="e5e211b5-ec39-48bb-afe8-b70ba4e86481" config-ref="HTTP_Listener_config" path="/flow"/>
+		<set-variable value='#["Red"]' doc:name="Set Variable" doc:id="8eb9ac79-0acd-410b-a16d-5f018361a0ca" variableName="color"/>
+	</flow>
+</mule>

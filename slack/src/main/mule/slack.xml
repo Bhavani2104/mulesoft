@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:slack="http://www.mulesoft.org/schema/mule/slack" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/slack http://www.mulesoft.org/schema/mule/slack/current/mule-slack.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="485daec1-d92e-4587-9044-0e47f6938aba" >
+		<http:listener-connection host="0.0.0.0" port="8082" />
+	</http:listener-config>
+	<flow name="slackFlow" doc:id="9fe39a2c-df0c-4468-bbfb-93706cac86b8" >
+		<http:listener doc:name="Listener" doc:id="92c104ba-8dff-4ff8-a759-f6a23168cccd" config-ref="HTTP_Listener_config" path="/slack"/>
+		<slack:create-callsadd doc:name="Calls add" doc:id="22c76842-caa9-4583-885b-cc095d0f2f3d" />
+	</flow>
+</mule>

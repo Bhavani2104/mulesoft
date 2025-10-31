@@ -1,0 +1,33 @@
+{
+  "extensionModelLoaderDescriptor": {
+    "id": "java",
+    "attributes": {
+      "type": "com.infoview.mule.as400.internal.extension.AS400Connector",
+      "version": "2.7.1"
+    }
+  },
+  "license": {
+    "allowsEvaluation": true
+  },
+  "name": "AS400",
+  "requiredProduct": "MULE_EE",
+  "classLoaderModelLoaderDescriptor": {
+    "id": "mule",
+    "attributes": {
+      "privilegedExportedPackages": [],
+      "privilegedArtifactIds": [],
+      "exportedPackages": [
+        "com.infoview.mule.as400.api.attributes",
+        "com.infoview.mule.as400.api.attributes.jobtrace",
+        "com.infoview.mule.as400.api.parms",
+        "com.infoview.mule.as400.api.enums"
+      ],
+      "exportedResources": []
+    }
+  },
+  "bundleDescriptorLoader": {
+    "id": "mule",
+    "attributes": {}
+  },
+  "minMuleVersion": "4.3.0"
+}

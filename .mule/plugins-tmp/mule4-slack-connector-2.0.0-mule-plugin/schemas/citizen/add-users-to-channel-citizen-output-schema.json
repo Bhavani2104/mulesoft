@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$ref": "#/definitions/default",
+  "definitions": {
+    "default": {
+      "description": "Schema for successful response of Add Users to Channel Citizen operation",
+      "additionalProperties": true,
+      "title": "Add Users to Channel result",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "isChannel",
+        "isGroup",
+        "isIm",
+        "created",
+        "creator",
+        "isArchived",
+        "isGeneral",
+        "unlinked",
+        "nameNormalized",
+        "isReadOnly",
+        "isShared",
+        "isExtShared",
+        "isOrgShared",
+        "pendingShared",
+        "isPendingExtShared",
+        "isMember",
+        "isPrivate",
+        "isMpim",
+        "lastRead",
+        "topicValue",
+        "topicCreator",
+        "topicLastSet",
+        "purposeValue",
+        "purposeCreator",
+        "purposeLastSet",
+        "previousNames"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "isChannel": {
+          "type": "boolean"
+        },
+        "isGroup": {
+          "type": "boolean"
+        },
+        "isIm": {
+          "type": "boolean"
+        },
+        "created": {
+          "type": "number"
+        },
+        "creator": {
+          "type": "string"
+        },
+        "isArchived": {
+          "type": "boolean"
+        },
+        "isGeneral": {
+          "type": "boolean"
+        },
+        "unlinked": {
+          "type": "number"
+        },
+        "nameNormalized": {
+          "type": "string"
+        },
+        "isReadOnly": {
+          "type": "boolean"
+        },
+        "isShared": {
+          "type": "boolean"
+        },
+        "isExtShared": {
+          "type": "boolean"
+        },
+        "isOrgShared": {
+          "type": "boolean"
+        },
+        "pendingShared": {
+          "type": "array"
+        },
+        "isPendingExtShared": {
+          "type": "boolean"
+        },
+        "isMember": {
+          "type": "boolean"
+        },
+        "isPrivate": {
+          "type": "boolean"
+        },
+        "isMpim": {
+          "type": "boolean"
+        },
+        "lastRead": {
+          "type": "string"
+        },
+        "topicValue": {
+          "type": "string"
+        },
+        "topicCreator": {
+          "type": "string"
+        },
+        "topicLastSet": {
+          "type": "number"
+        },
+        "purposeValue": {
+          "type": "string"
+        },
+        "purposeCreator": {
+          "type": "string"
+        },
+        "purposeLastSet": {
+          "type": "number"
+        },
+        "previousNames": {
+          "type": "array"
+        }
+        }
+      }
+    }
+  }

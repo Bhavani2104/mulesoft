@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension-documentation>
+    <configs>
+        <config name="config">
+            <description><![CDATA[Default configuration]]></description>
+            <parameters>
+                <parameter name="name">
+                    <description><![CDATA[The identifier of this element used to reference it in other components]]></description>
+                </parameter>
+                <parameter name="expirationPolicy">
+                    <description><![CDATA[Configures the minimum amount of time that a dynamic configuration instance can remain idle before the runtime considers it eligible for expiration. This does not mean that the platform will expire the instance at the exact moment that it becomes eligible. The runtime will actually purge the instances when it sees it fit.]]></description>
+                </parameter>
+            </parameters>
+        </config>
+    </configs>
+    <connections>
+        <connection name="config">
+            <description><![CDATA[AS400 Connection Management]]></description>
+            <parameters>
+                <parameter name="endpoint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="userid">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="password">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="IASP">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="libraryList">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="libraryListMode">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="jobTrace">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="licenseUrl">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="secureConnection">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="soTimeout">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="soTimeoutUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionRetries">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnectionPeriod">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnectionPeriodUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionTTL">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionTTLUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tlsConfiguration">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnection">
+                    <description><![CDATA[When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy]]></description>
+                </parameter>
+                <parameter name="poolingProfile">
+                    <description><![CDATA[Characteristics of the connection pool]]></description>
+                </parameter>
+            </parameters>
+        </connection>
+        <connection name="config">
+            <description><![CDATA[AS400 Connection Management]]></description>
+            <parameters>
+                <parameter name="endpoint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="userid">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="password">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="IASP">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="libraryList">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="libraryListMode">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="jobTrace">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="licenseUrl">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="secureConnection">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="soTimeout">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="soTimeoutUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionRetries">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnectionPeriod">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnectionPeriodUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionTTL">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionTTLUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tlsConfiguration">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnection">
+                    <description><![CDATA[When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy]]></description>
+                </parameter>
+                <parameter name="poolingProfile">
+                    <description><![CDATA[Characteristics of the connection pool]]></description>
+                </parameter>
+            </parameters>
+        </connection>
+    </connections>
+    <extension name="AS400">
+        <description><![CDATA[IBM i (AS400) Connector]]></description>
+        <parameters/>
+    </extension>
+    <operations>
+        <operation name="commandCall">
+            <description><![CDATA[Execute OS400 (IBM i) command]]></description>
+            <parameters>
+                <parameter name="cmd">
+                    <description><![CDATA[the AS400 command]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="programCallProcessor">
+            <description><![CDATA[Implementation of IBM i program call. Supports all simple data types, as well as data structures (use type = STRUCTURE) and arrays. Element of data structure cannot be a data structure or an array. Element of an array cannot be an array.]]></description>
+            <parameters>
+                <parameter name="programName">
+                    <description><![CDATA[name of the program]]></description>
+                </parameter>
+                <parameter name="programLibrary">
+                    <description><![CDATA[name of the program library]]></description>
+                </parameter>
+                <parameter name="libraryList">
+                    <description><![CDATA[List of libraries, in addition to the library list associated with this user id. The libraries must be separated with comma and will be added to the top of the library list]]></description>
+                </parameter>
+                <parameter name="libraryListMode">
+                    <description><![CDATA[Mode of adding user libraries]]></description>
+                </parameter>
+                <parameter name="resetLibraryList">
+                    <description><![CDATA[indicator if library list should be set on each call otherwise skip if already set for this connection thread]]></description>
+                </parameter>
+                <parameter name="procedureName">
+                    <description><![CDATA[name of service program procedure]]></description>
+                </parameter>
+                <parameter name="procedureReturnsValue">
+                    <description><![CDATA[indicator if the service program procedure returns the value]]></description>
+                </parameter>
+                <parameter name="threadSafe">
+                    <description><![CDATA[indicator if the program is thread safe]]></description>
+                </parameter>
+                <parameter name="callTimeout">
+                    <description><![CDATA[timeout of program call. By default the call timeout is 0 or negative - meaning no specific call timeout]]></description>
+                </parameter>
+                <parameter name="callTimeoutUnit">
+                    <description><![CDATA[call timeout time unit]]></description>
+                </parameter>
+                <parameter name="parameters">
+                    <description><![CDATA[list of ProgramCallParameter definitions and value references]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="readDataQueueProcessor">
+            <description><![CDATA[Data queue message reader - waits for specified period of time until the message arrives then times out. For keyed data queues, specify key and search type. The key will be saved into OutboundProperties parameter attributes.key. The data queue message is saved into payload.]]></description>
+            <parameters>
+                <parameter name="dtaq">
+                    <description><![CDATA[the name of data queue]]></description>
+                </parameter>
+                <parameter name="library">
+                    <description><![CDATA[the name of library]]></description>
+                </parameter>
+                <parameter name="dtaqKey">
+                    <description><![CDATA[the name of key]]></description>
+                </parameter>
+                <parameter name="dtaqKeySearchType">
+                    <description><![CDATA[the key search type]]></description>
+                </parameter>
+                <parameter name="dtaqwaittime">
+                    <description><![CDATA[the max wait time]]></description>
+                </parameter>
+                <parameter name="peek">
+                    <description><![CDATA[the keep messages in queue]]></description>
+                </parameter>
+                <parameter name="formatFileName">
+                    <description><![CDATA[format file (AS400 table) name]]></description>
+                </parameter>
+                <parameter name="formatFileNamePosition">
+                    <description><![CDATA[format file (AS400 table) name starting position]]></description>
+                </parameter>
+                <parameter name="formatFileLibrary">
+                    <description><![CDATA[format file (AS400 table) library name]]></description>
+                </parameter>
+                <parameter name="formatFileLibraryPosition">
+                    <description><![CDATA[format file (AS400 table) library name starting position]]></description>
+                </parameter>
+                <parameter name="formatAction">
+                    <description><![CDATA[Action that connector will make with failed message]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="writeDataQueue">
+            <description><![CDATA[Data queue message writer.]]></description>
+            <parameters>
+                <parameter name="dtaq">
+                    <description><![CDATA[the data queue]]></description>
+                </parameter>
+                <parameter name="library">
+                    <description><![CDATA[the name of library]]></description>
+                </parameter>
+                <parameter name="dqEntry">
+                    <description><![CDATA[the data entry]]></description>
+                </parameter>
+                <parameter name="dtaqKey">
+                    <description><![CDATA[the key]]></description>
+                </parameter>
+                <parameter name="formatFileName">
+                    <description><![CDATA[format file (AS400 table) name]]></description>
+                </parameter>
+                <parameter name="formatFileLibrary">
+                    <description><![CDATA[format file (AS400 table) library name]]></description>
+                </parameter>
+                <parameter name="dqEntryLength">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="dqKeyLength">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+    </operations>
+    <sources>
+        <source name="readDataQueue">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="dtaq">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="library">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="dtaqKey">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="dtaqKeySearchType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="peek">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="formatFileName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="acknowledgement">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="formatFileNamePosition">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="formatFileLibrary">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="formatFileLibraryPosition">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="formatAction">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="numberOfConsumers">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionRetries">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnectionPeriod">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnectionPeriodUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="outputMimeType">
+                    <description><![CDATA[The mime type of the payload that this operation outputs.]]></description>
+                </parameter>
+                <parameter name="outputEncoding">
+                    <description><![CDATA[The encoding of the payload that this operation outputs.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="primaryNodeOnly">
+                    <description><![CDATA[Whether this source should only be executed on the primary node when runnning in Cluster]]></description>
+                </parameter>
+                <parameter name="redeliveryPolicy">
+                    <description><![CDATA[Defines a policy for processing the redelivery of the same message]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </source>
+    </sources>
+    <types>
+        <type name="com.infoview.mule.as400.api.attributes.DataQueueAttributes">
+            <description><![CDATA[]]></description>
+            <parameters/>
+        </type>
+        <type name="com.infoview.mule.as400.api.attributes.ProgramCallAttributes">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="as400JobMetadata">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="com.infoview.mule.as400.api.parms.ProgramCallParameter">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="parameterName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="dataType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="length">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="decimalPositions">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="usage">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="count">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="dataStructureElements">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="parmValue">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ccsid">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="dbcs">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+    </types>
+</extension-documentation>

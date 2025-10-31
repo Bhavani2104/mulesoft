@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:mule="http://www.mulesoft.org/schema/mule/core" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.mulesoft.org/schema/mule/as400" attributeFormDefault="unqualified" elementFormDefault="qualified">
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/core" schemaLocation="http://www.mulesoft.org/schema/mule/core/current/mule.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/tls" schemaLocation="http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/tls" schemaLocation="http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd"></xs:import>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstract-shared-extension" name="config">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractExtensionType">
+          <xs:annotation>
+            <xs:documentation>Default configuration</xs:documentation>
+          </xs:annotation>
+          <xs:sequence minOccurs="1" maxOccurs="1">
+            <xs:element minOccurs="1" maxOccurs="1" ref="mule:abstractConnectionProvider"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:expiration-policy"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="required" name="name">
+            <xs:annotation>
+              <xs:documentation>The identifier of this element used to reference it in other components</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="config-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:pooling-profile"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="endpoint"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="userid"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="password"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" name="IASP"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" name="libraryList"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.LibraryListModeEnumType" use="optional" default="ADD_FIRST" name="libraryListMode"></xs:attribute>
+          <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="jobTrace"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" default="as400-license.lic" name="licenseUrl"></xs:attribute>
+          <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="secureConnection"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="-1" name="soTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="MILLISECONDS" name="soTimeoutUnit"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="3" name="connectionRetries"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="60000" name="reconnectionPeriod"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="MILLISECONDS" name="reconnectionPeriodUnit"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="0" name="connectionTTL"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionTTLUnit"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/as400" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ReadDataQueueType" substitutionGroup="mule:abstract-message-source" name="read-data-queue"></xs:element>
+  <xs:complexType name="ReadDataQueueType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractMessageSourceType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-redelivery-policy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="required" name="dtaq"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="library"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="dtaqKey"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.SearchTypeEnumType" use="optional" name="dtaqKeySearchType"></xs:attribute>
+        <xs:attribute type="mule:substitutableBoolean" use="optional" default="false" name="peek"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="formatFileName"></xs:attribute>
+        <xs:attribute type="mule:substitutableBoolean" use="optional" default="false" name="acknowledgement"></xs:attribute>
+        <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="formatFileNamePosition"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="formatFileLibrary"></xs:attribute>
+        <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="formatFileLibraryPosition"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.FileFormatActionEnumType" use="optional" default="DISCARD" name="formatAction"></xs:attribute>
+        <xs:attribute type="mule:substitutableInt" use="optional" default="4" name="numberOfConsumers"></xs:attribute>
+        <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="connectionRetries"></xs:attribute>
+        <xs:attribute type="mule:substitutableInt" use="optional" default="1000" name="reconnectionPeriod"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="MILLISECONDS" name="reconnectionPeriodUnit"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="outputMimeType">
+          <xs:annotation>
+            <xs:documentation>The mime type of the payload that this operation outputs.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="outputEncoding">
+          <xs:annotation>
+            <xs:documentation>The encoding of the payload that this operation outputs.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:substitutableBoolean" use="optional" name="primaryNodeOnly">
+          <xs:annotation>
+            <xs:documentation>Whether this source should only be executed on the primary node when runnning in Cluster</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/as400" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CommandCallType" substitutionGroup="mule:abstract-operator" name="command-call">
+    <xs:annotation>
+      <xs:documentation>Execute OS400 (IBM i) command</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CommandCallType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="cmd">
+            <xs:annotation>
+              <xs:documentation>the AS400 command</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/as400" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ProgramCallProcessorType" substitutionGroup="mule:abstract-operator" name="program-call-processor">
+    <xs:annotation>
+      <xs:documentation>Implementation of IBM i program call. Supports all simple data types, as well as data structures (use type = STRUCTURE) and arrays. Element of data structure cannot be a data structure or an array. Element of an array cannot be an array.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ProgramCallProcessorType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="parameters">
+            <xs:annotation>
+              <xs:documentation>list of ProgramCallParameter definitions and value references</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:as400="http://www.mulesoft.org/schema/mule/as400" minOccurs="0" maxOccurs="unbounded" ref="as400:abstract-parameter"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="programName">
+          <xs:annotation>
+            <xs:documentation>name of the program</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="programLibrary">
+          <xs:annotation>
+            <xs:documentation>name of the program library</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="libraryList">
+          <xs:annotation>
+            <xs:documentation>List of libraries, in addition to the library list associated with this user id. The libraries must be separated with comma and will be added to the top of the library list</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.LibraryListModeEnumType" use="optional" default="ADD_FIRST" name="libraryListMode">
+          <xs:annotation>
+            <xs:documentation>Mode of adding user libraries</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="resetLibraryList">
+          <xs:annotation>
+            <xs:documentation>indicator if library list should be set on each call otherwise skip if already set for this connection thread</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="procedureName">
+          <xs:annotation>
+            <xs:documentation>name of service program procedure</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="procedureReturnsValue">
+          <xs:annotation>
+            <xs:documentation>indicator if the service program procedure returns the value</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="threadSafe">
+          <xs:annotation>
+            <xs:documentation>indicator if the program is thread safe</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionLong" use="optional" default="-1" name="callTimeout">
+          <xs:annotation>
+            <xs:documentation>timeout of program call. By default the call timeout is 0 or negative - meaning no specific call timeout</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="MILLISECONDS" name="callTimeoutUnit">
+          <xs:annotation>
+            <xs:documentation>call timeout time unit</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="parameters">
+          <xs:annotation>
+            <xs:documentation>list of ProgramCallParameter definitions and value references</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:as400="http://www.mulesoft.org/schema/mule/as400" type="as400:com.infoview.mule.as400.api.parms.ProgramCallParameter" abstract="true" name="abstract-parameter"></xs:element>
+  <xs:element xmlns:as400="http://www.mulesoft.org/schema/mule/as400" substitutionGroup="as400:abstract-parameter" name="parameter">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="as400:com.infoview.mule.as400.api.parms.ProgramCallParameter"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.infoview.mule.as400.api.parms.ProgramCallParameter">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="data-structure-elements">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:as400="http://www.mulesoft.org/schema/mule/as400" minOccurs="0" maxOccurs="unbounded" ref="as400:abstract-parameter"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="parameterName"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.ProgramCallDataTypeEnumType" use="required" name="dataType"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="0" name="length"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="0" name="decimalPositions"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.ProgramCallUsageEnumType" use="required" name="usage"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="1" name="count"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="dataStructureElements"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="parmValue"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="0" name="ccsid"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="dbcs"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/as400" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ReadDataQueueProcessorType" substitutionGroup="mule:abstract-operator" name="read-data-queue-processor">
+    <xs:annotation>
+      <xs:documentation>Data queue message reader - waits for specified period of time until the message arrives then times out. For keyed data queues, specify key and search type. The key will be saved into OutboundProperties parameter attributes.key. The data queue message is saved into payload.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ReadDataQueueProcessorType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="dtaq">
+          <xs:annotation>
+            <xs:documentation>the name of data queue</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="library">
+          <xs:annotation>
+            <xs:documentation>the name of library</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="dtaqKey">
+          <xs:annotation>
+            <xs:documentation>the name of key</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.SearchTypeEnumType" use="optional" name="dtaqKeySearchType">
+          <xs:annotation>
+            <xs:documentation>the key search type</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="0" name="dtaqwaittime">
+          <xs:annotation>
+            <xs:documentation>the max wait time</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="peek">
+          <xs:annotation>
+            <xs:documentation>the keep messages in queue</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="formatFileName">
+          <xs:annotation>
+            <xs:documentation>format file (AS400 table) name</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="-1" name="formatFileNamePosition">
+          <xs:annotation>
+            <xs:documentation>format file (AS400 table) name starting position</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="formatFileLibrary">
+          <xs:annotation>
+            <xs:documentation>format file (AS400 table) library name</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="-1" name="formatFileLibraryPosition">
+          <xs:annotation>
+            <xs:documentation>format file (AS400 table) library name starting position</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.FileFormatActionEnumType" use="optional" default="DISCARD" name="formatAction">
+          <xs:annotation>
+            <xs:documentation>Action that connector will make with failed message</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/as400" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="WriteDataQueueType" substitutionGroup="mule:abstract-operator" name="write-data-queue">
+    <xs:annotation>
+      <xs:documentation>Data queue message writer.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="WriteDataQueueType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="dq-entry">
+            <xs:annotation>
+              <xs:documentation>the data entry</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="dtaq">
+          <xs:annotation>
+            <xs:documentation>the data queue</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="library">
+          <xs:annotation>
+            <xs:documentation>the name of library</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="dtaqKey">
+          <xs:annotation>
+            <xs:documentation>the key</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="formatFileName">
+          <xs:annotation>
+            <xs:documentation>format file (AS400 table) name</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="formatFileLibrary">
+          <xs:annotation>
+            <xs:documentation>format file (AS400 table) library name</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="0" name="dqEntryLength"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="0" name="dqKeyLength"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="config-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:pooling-profile"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="endpoint"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="userid"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="password"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" name="IASP"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" name="libraryList"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="com.infoview.mule.as400.api.enums.LibraryListModeEnumType" use="optional" default="ADD_FIRST" name="libraryListMode"></xs:attribute>
+          <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="jobTrace"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" default="as400-license.lic" name="licenseUrl"></xs:attribute>
+          <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="secureConnection"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="-1" name="soTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="MILLISECONDS" name="soTimeoutUnit"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="3" name="connectionRetries"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="60000" name="reconnectionPeriod"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="MILLISECONDS" name="reconnectionPeriodUnit"></xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="0" name="connectionTTL"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/as400" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionTTLUnit"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="com.infoview.mule.as400.api.enums.LibraryListModeEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ADD_FIRST"></xs:enumeration>
+          <xs:enumeration value="ADD_LAST"></xs:enumeration>
+          <xs:enumeration value="REPLACE"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="java.util.concurrent.TimeUnitEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NANOSECONDS"></xs:enumeration>
+          <xs:enumeration value="MICROSECONDS"></xs:enumeration>
+          <xs:enumeration value="MILLISECONDS"></xs:enumeration>
+          <xs:enumeration value="SECONDS"></xs:enumeration>
+          <xs:enumeration value="MINUTES"></xs:enumeration>
+          <xs:enumeration value="HOURS"></xs:enumeration>
+          <xs:enumeration value="DAYS"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="com.infoview.mule.as400.api.enums.SearchTypeEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="EQUAL"></xs:enumeration>
+          <xs:enumeration value="NOT_EQUAL"></xs:enumeration>
+          <xs:enumeration value="LESS_THAN"></xs:enumeration>
+          <xs:enumeration value="LESS_THAN_OR_EQUAL"></xs:enumeration>
+          <xs:enumeration value="GREATER_THAN"></xs:enumeration>
+          <xs:enumeration value="GREATER_THAN_OR_EQUAL"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="com.infoview.mule.as400.api.enums.FileFormatActionEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="DISCARD"></xs:enumeration>
+          <xs:enumeration value="PLACE_BACK_INTO_QUEUE"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="com.infoview.mule.as400.api.enums.ProgramCallDataTypeEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="BIGINTEGER"></xs:enumeration>
+          <xs:enumeration value="BINARY"></xs:enumeration>
+          <xs:enumeration value="BYTEARRAY"></xs:enumeration>
+          <xs:enumeration value="DATE"></xs:enumeration>
+          <xs:enumeration value="FLOAT"></xs:enumeration>
+          <xs:enumeration value="INTEGER"></xs:enumeration>
+          <xs:enumeration value="PACKED"></xs:enumeration>
+          <xs:enumeration value="STRING"></xs:enumeration>
+          <xs:enumeration value="STRUCTURE"></xs:enumeration>
+          <xs:enumeration value="SHORT"></xs:enumeration>
+          <xs:enumeration value="TIME"></xs:enumeration>
+          <xs:enumeration value="TIMESTAMP"></xs:enumeration>
+          <xs:enumeration value="UNSIGNEDBINARY"></xs:enumeration>
+          <xs:enumeration value="ZONED"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="com.infoview.mule.as400.api.enums.ProgramCallUsageEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="IN"></xs:enumeration>
+          <xs:enumeration value="OUT"></xs:enumeration>
+          <xs:enumeration value="INOUT"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+</xs:schema>

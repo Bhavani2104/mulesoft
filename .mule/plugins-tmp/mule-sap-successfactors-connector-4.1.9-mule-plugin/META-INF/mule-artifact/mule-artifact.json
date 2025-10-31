@@ -1,0 +1,39 @@
+{
+  "extensionModelLoaderDescriptor": {
+    "id": "java",
+    "attributes": {
+      "type": "com.mulesoft.connector.sap.successfactors.internal.extension.SuccessFactorsConnector",
+      "version": "4.1.9"
+    }
+  },
+  "license": {
+    "allowsEvaluation": true
+  },
+  "name": "SAP SuccessFactors",
+  "requiredProduct": "MULE_EE",
+  "classLoaderModelLoaderDescriptor": {
+    "id": "mule",
+    "attributes": {
+      "privilegedExportedPackages": [],
+      "privilegedArtifactIds": [],
+      "exportedPackages": [
+        "com.mulesoft.connector.sap.successfactors.api.proxy",
+        "com.mulesoft.connector.sap.successfactors.api.query.operator.customized",
+        "com.mulesoft.connector.sap.successfactors.api.http",
+        "com.mulesoft.connector.sap.successfactors.api.query.operator",
+        "com.mulesoft.connector.sap.successfactors.api.query.operator.arithmetic",
+        "com.mulesoft.connector.sap.successfactors.api.query.operator.precedence",
+        "com.mulesoft.connector.sap.successfactors.api.query.operator.logical",
+        "com.mulesoft.connector.sap.successfactors.api.query.operator.string",
+        "com.mulesoft.connector.sap.successfactors.api.response",
+        "com.mulesoft.connector.sap.successfactors.api.query"
+      ],
+      "exportedResources": []
+    }
+  },
+  "bundleDescriptorLoader": {
+    "id": "mule",
+    "attributes": {}
+  },
+  "minMuleVersion": "4.2.0"
+}

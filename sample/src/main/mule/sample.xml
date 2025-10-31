@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:oauth2-provider="http://www.mulesoft.org/schema/mule/oauth2-provider" xmlns:vm="http://www.mulesoft.org/schema/mule/vm"
+	xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce"
+	xmlns:batch="http://www.mulesoft.org/schema/mule/batch" xmlns:workday="http://www.mulesoft.org/schema/mule/workday" xmlns:db="http://www.mulesoft.org/schema/mule/db" xmlns:jms="http://www.mulesoft.org/schema/mule/jms" xmlns:apikit-odata="http://www.mulesoft.org/schema/mule/apikit-odata" xmlns:successfactors="http://www.mulesoft.org/schema/mule/successfactors" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/successfactors http://www.mulesoft.org/schema/mule/successfactors/current/mule-successfactors.xsd
+http://www.mulesoft.org/schema/mule/apikit-odata http://www.mulesoft.org/schema/mule/apikit-odata/current/mule-apikit-odata.xsd
+http://www.mulesoft.org/schema/mule/jms http://www.mulesoft.org/schema/mule/jms/current/mule-jms.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/workday http://www.mulesoft.org/schema/mule/workday/current/mule-workday.xsd
+http://www.mulesoft.org/schema/mule/batch http://www.mulesoft.org/schema/mule/batch/current/mule-batch.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd
+http://www.mulesoft.org/schema/mule/vm http://www.mulesoft.org/schema/mule/vm/current/mule-vm.xsd
+http://www.mulesoft.org/schema/mule/oauth2-provider http://www.mulesoft.org/schema/mule/oauth2-provider/current/mule-oauth2-provider.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="f585dc87-b80c-48f5-865f-f6fa50b46ea0" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="sampleFlow" doc:id="bd788de6-6305-4cfc-a0aa-10c6fdefba67" >
+		<scheduler doc:name="Scheduler" doc:id="281e84ed-363d-4a53-8f48-b4d08a7729d4" >
+			<scheduling-strategy >
+				<fixed-frequency startDelay="24" timeUnit="HOURS"/>
+			</scheduling-strategy>
+		</scheduler>
+		<salesforce:create type="" doc:name="Create" doc:id="9ce5cc2d-f6ac-4768-8673-3e5869155faf" />
+		<jms:publish doc:name="Publish" doc:id="fa9f9844-0337-401b-afa0-a7f74505297f" />
+		<jms:consume doc:name="Consume" doc:id="53a44c67-da7c-484c-ad09-b8e1f2179f5a" />
+		<vm:publish queueName="" doc:name="Publish" doc:id="79a332b3-f173-4110-b0f9-cc69cd8c17e5" />
+		<salesforce:create-batch doc:name="Create batch" doc:id="d4f77335-bc3e-4d2c-a396-3d718b933e0e" jobInfoBatch=""/>
+		<oauth2-provider:create-client doc:name="Create client" doc:id="6773d394-f05c-4f94-9606-1ac261bebb00" />
+		<scatter-gather doc:name="Scatter-Gather" doc:id="037a994f-e634-463d-9f0b-263923297b09" />
+		<choice doc:name="Choice" doc:id="c2ca1c71-e85f-46e4-bd71-8503714011c6" >
+			<when />
+		</choice>
+	</flow>
+</mule>
